@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>234 QR Code Security — Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="52" height="52"><rect x="2" y="2" width="60" height="60" rx="8" fill="#111827"/><rect x="9" y="9" width="16" height="16" fill="#f9fafb"/><rect x="13" y="13" width="8" height="8" fill="#111827"/><rect x="39" y="9" width="16" height="16" fill="#f9fafb"/><rect x="43" y="13" width="8" height="8" fill="#111827"/><rect x="9" y="39" width="16" height="16" fill="#f9fafb"/><rect x="13" y="43" width="8" height="8" fill="#111827"/><rect x="33" y="33" width="7" height="7" fill="#f59e0b"/><rect x="44" y="33" width="5" height="5" fill="#f9fafb"/><rect x="33" y="44" width="5" height="5" fill="#f9fafb"/><rect x="47" y="45" width="8" height="8" fill="#f9fafb"/><rect x="30" y="52" width="6" height="5" fill="#f9fafb"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 234 · Cybersecurity</p>
+    <h1>QR Code Security</h1>
+    <p class="sub">A QR code is just text your phone acts on. Paste the decoded text or URL here <em>before</em> opening it, and get a risk score with plain-English reasons. No camera, no network — the text never leaves this page.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Check decoded QR content</h2>
+    <label for="qrInput">Decoded QR text / URL</label>
+    <textarea id="qrInput" rows="3" placeholder="Paste the text your scanner shows, e.g. https://example.com/menu"></textarea>
+    <div class="row">
+      <button id="btnCheck" type="button" class="primary">Analyse risk</button>
+      <button id="btnClear" type="button">Clear</button>
+    </div>
+    <p class="samplesLabel">Try a sample:</p>
+    <div class="row" id="samples">
+      <button type="button" data-sample="safe">Safe restaurant menu</button>
+      <button type="button" data-sample="short">Shortened link</button>
+      <button type="button" data-sample="phish">Lookalike bank login</button>
+      <button type="button" data-sample="wifi">WiFi join code</button>
+      <button type="button" data-sample="pay">Payment code</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <div class="scoreWrap">
+      <div class="scoreCircle" id="scoreCircle"><span id="scoreNum">0</span><small>/ 100 risk</small></div>
+      <div>
+        <h2 id="verdict">—</h2>
+        <p id="verdictText" class="note"></p>
+        <p class="note">Content type: <strong id="contentType">—</strong></p>
+      </div>
+    </div>
+    <h3>Why — every signal found</h3>
+    <ul id="reasons" class="reasons"></ul>
+    <p class="note">A low score is not a guarantee of safety. This checker reads the text only; it cannot see where a link finally redirects or what a page does.</p>
+  </section>
+
+  <section class="card how">
+    <h2>QR safety habits</h2>
+    <ol>
+      <li>Preview before opening: most scanners show the URL first. Read the domain letter by letter.</li>
+      <li>Be suspicious of QR stickers placed over printed codes on tables, posters and parking meters.</li>
+      <li>For payments, verify the payee name and amount on the confirmation screen — a swapped QR sends money to a stranger.</li>
+      <li>Never enter passwords or OTPs on a page a QR code took you to. Open your bank or service app directly instead.</li>
+      <li>WiFi QR codes can join you to an attacker's hotspot. Confirm the network name with staff.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
